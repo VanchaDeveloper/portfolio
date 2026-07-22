@@ -808,6 +808,14 @@
     .contact-grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 8px; text-align: center; }
   }
+
+  /* Restore native cursor/tap behavior on touch & coarse-pointer devices */
+  @media (pointer: coarse) {
+    body, .btn-primary, .btn-secondary, .nav-cta, .gh-btn, .contact-link {
+      cursor: auto !important;
+    }
+    .cursor, .cursor-ring { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -874,8 +882,8 @@
         <div class="stat-label">Merchant integrations</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">1k+</div>
-        <div class="stat-label">App downloads</div>
+        <div class="stat-num">100s</div>
+        <div class="stat-label">Daily transactions</div>
       </div>
     </div>
   </div>
@@ -1025,19 +1033,49 @@
 
       <div class="project-card reveal">
         <div class="project-header">
-          <div class="project-icon" style="background:rgba(84,197,248,0.1);">💳</div>
+          <div class="project-icon" style="background:rgba(124,106,247,0.1);">🔌</div>
           <div class="project-links">
-            <a href="https://github.com/VanchaDeveloper" target="_blank" class="project-link" title="GitHub">
+            <a href="https://pub.dev/packages/atoa_sdk" target="_blank" class="project-link" title="View on pub.dev">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.24L19.5 8 12 11.76 4.5 8 12 4.24zM4 9.62l7 3.5v7.14l-7-3.5V9.62zm9 10.64v-7.14l7-3.5v7.14l-7 3.5z"/></svg>
+            </a>
+            <a href="https://github.com/ATOAPaymentsLimited/flutter_atoa_sdk" target="_blank" class="project-link" title="View on GitHub">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             </a>
+          </div>
+        </div>
+        <div class="project-sub">Cross-platform SDK · atoa_sdk on pub.dev</div>
+        <div class="project-name">Payment SDK</div>
+        <p class="project-desc">Published Flutter package (atoa_sdk) with tokenization, encryption, and simple API integration for merchant payment flows. Enabled 10+ merchant partners.</p>
+        <div class="project-stats">
+          <div class="pstat"><strong>10+</strong> merchants</div>
+          <div class="pstat"><strong>MIT</strong> licensed</div>
+        </div>
+        <div class="project-tech">
+          <span class="ptech">Flutter</span>
+          <span class="ptech">Dio</span>
+          <span class="ptech">Provider</span>
+          <span class="ptech">Tokenization</span>
+          <span class="ptech">Encryption</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon" style="background:rgba(84,197,248,0.1);">💳</div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.atoa.merchant&hl=en_IN" target="_blank" class="project-link" title="View on Google Play">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </a>
+            <span class="project-link" title="Codebase is proprietary — not publicly hosted">🔒</span>
           </div>
         </div>
         <div class="project-sub">Atoa Pay & Atoa Business</div>
         <div class="project-name">Payment Platform</div>
         <p class="project-desc">Secure payment platform supporting QR codes, cards, and link-based transfers with invoicing. Real transactions at scale.</p>
         <div class="project-stats">
-          <div class="pstat"><strong>1k+</strong> downloads</div>
           <div class="pstat"><strong>100s</strong> daily txns</div>
+          <div class="pstat"><strong>1K+</strong> downloads</div>
+          <div class="pstat"><strong>4.8★</strong> Play Store</div>
         </div>
         <div class="project-tech">
           <span class="ptech">Flutter</span>
@@ -1051,14 +1089,12 @@
         <div class="project-header">
           <div class="project-icon" style="background:rgba(0,180,171,0.1);">✈️</div>
           <div class="project-links">
-            <a href="https://github.com/VanchaDeveloper" target="_blank" class="project-link" title="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
+            <span class="project-link" title="Proprietary — production codebase, not publicly hosted">🔒</span>
           </div>
         </div>
         <div class="project-sub">OTA Thailand</div>
         <div class="project-name">Flight Booking App</div>
-        <p class="project-desc">Full-stack OTA solution with push notifications, real-time flight data, and seamless payment gateway integration using clean architecture.</p>
+        <p class="project-desc">Cross-platform OTA app with push notifications, real-time flight data, and payment gateway integration using clean architecture.</p>
         <div class="project-stats">
           <div class="pstat"><strong>Real-time</strong> flight data</div>
           <div class="pstat"><strong>Push</strong> notifications</div>
@@ -1068,31 +1104,6 @@
           <span class="ptech">Firebase</span>
           <span class="ptech">Clean Arch</span>
           <span class="ptech">Payment API</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon" style="background:rgba(124,106,247,0.1);">🔌</div>
-          <div class="project-links">
-            <a href="https://github.com/VanchaDeveloper" target="_blank" class="project-link" title="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="project-sub">Cross-platform SDK</div>
-        <div class="project-name">Payment SDK</div>
-        <p class="project-desc">Cross-platform payment SDK (Flutter & Native) with tokenization, encryption, and simple API integration. Enabled 10+ merchant partners.</p>
-        <div class="project-stats">
-          <div class="pstat"><strong>10+</strong> merchants</div>
-          <div class="pstat"><strong>iOS</strong> & Android</div>
-        </div>
-        <div class="project-tech">
-          <span class="ptech">Flutter</span>
-          <span class="ptech">Native iOS</span>
-          <span class="ptech">Native Android</span>
-          <span class="ptech">Tokenization</span>
-          <span class="ptech">Encryption</span>
         </div>
       </div>
 
@@ -1115,24 +1126,12 @@
         </a>
       </div>
       <div class="github-right">
-        <div class="gh-stats-grid">
-          <div class="gh-stat-card">
-            <div class="gh-stat-num">4+</div>
-            <div class="gh-stat-label">Years coding</div>
-          </div>
-          <div class="gh-stat-card">
-            <div class="gh-stat-num">3+</div>
-            <div class="gh-stat-label">Apps live</div>
-          </div>
-          <div class="gh-stat-card">
-            <div class="gh-stat-num">10+</div>
-            <div class="gh-stat-label">Integrations</div>
-          </div>
-          <div class="gh-stat-card">
-            <div class="gh-stat-num">2</div>
-            <div class="gh-stat-label">Companies</div>
-          </div>
-        </div>
+        <img
+          src="https://github-readme-stats.vercel.app/api?username=VanchaDeveloper&show_icons=true&theme=dark&bg_color=18181f&title_color=54c5f8&icon_color=a594ff&text_color=8b8aa0&border_color=1e1e28&border_radius=10&hide_border=false"
+          alt="VanchaDeveloper's GitHub stats"
+          style="width:100%; border-radius:10px; display:block;"
+          loading="lazy"
+        >
       </div>
     </div>
   </div>
@@ -1206,31 +1205,34 @@
 
 <!-- FOOTER -->
 <footer>
-  <span>© 2025 Vancha Omer</span>
+  <span>© 2026 Vancha Omer</span>
   <span>Built with 💙 Flutter love</span>
   <span>Vancha.dev</span>
 </footer>
 
 <script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
-  });
-  function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-    requestAnimationFrame(animRing);
+  // Custom cursor (fine-pointer/mouse devices only — skip entirely on touch)
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (hasFinePointer) {
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    });
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.transform += ' scale(1.5)'; });
+      el.addEventListener('mouseleave', () => { cursor.style.transform = cursor.style.transform; });
+    });
   }
-  animRing();
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.transform += ' scale(1.5)'; });
-    el.addEventListener('mouseleave', () => { cursor.style.transform = cursor.style.transform; });
-  });
 
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
