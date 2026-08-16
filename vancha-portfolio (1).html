@@ -3,1019 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vancha Omer — Flutter Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Vancha Omer — Flutter &amp; Node.js Developer</title>
+<meta name="description" content="Vancha Omer — Software Developer building Flutter mobile apps and Node.js backends in fintech and payments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0a0f;
-    --bg2: #111118;
-    --bg3: #18181f;
-    --surface: #1e1e28;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #f0eff8;
-    --text2: #8b8aa0;
-    --text3: #5a596e;
-    --flutter: #54c5f8;
-    --flutter2: #0175c2;
-    --dart: #00b4ab;
-    --node: #68a063;
-    --accent: #7c6af7;
-    --accent2: #a594ff;
-    --glow: rgba(124,106,247,0.15);
-    --flutter-glow: rgba(84,197,248,0.12);
+  :root{
+    --bg: #0a0d1a;
+    --bg-raised: #10142a;
+    --bg-card: #131936;
+    --line: rgba(140,150,220,0.14);
+    --line-strong: rgba(140,150,220,0.28);
+    --text: #e8eaf6;
+    --text-dim: #9aa1c4;
+    --text-faint: #666f9c;
+    --violet: #7c6cf0;
+    --blue: #4c7cff;
+    --cyan: #4fd8e8;
+    --grad: linear-gradient(120deg, var(--violet), var(--blue));
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 14px;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
     background: var(--bg);
     color: var(--text);
-    font-family: 'Instrument Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
-    overflow-x: hidden;
-    cursor: none;
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-
-  /* CUSTOM CURSOR */
-  .cursor {
-    position: fixed;
-    width: 10px; height: 10px;
-    background: var(--flutter);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease, opacity 0.15s;
-    mix-blend-mode: screen;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(84,197,248,0.4);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
-  }
-
-  /* NOISE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  body::before{
+    content:"";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(124,108,240,0.16), transparent 40%),
+      radial-gradient(circle at 88% 0%, rgba(76,124,255,0.12), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(79,216,232,0.06), transparent 50%);
     pointer-events: none;
     z-index: 0;
-    opacity: 0.4;
   }
+  a{ color: inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  section{ position: relative; z-index:1; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  ::selection{ background: rgba(124,108,240,0.35); }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: var(--cyan);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
 
   /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 0 40px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  header{
+    position: sticky; top:0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(10,13,26,0.72);
+    border-bottom: 1px solid var(--line);
   }
-  .nav-logo {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  nav.wrap{ display:flex; align-items:center; justify-content: space-between; padding: 18px 28px; }
+  .logo{ font-family: var(--font-mono); font-weight:500; font-size: 1rem; }
+  .logo span{ color: var(--cyan); }
+  .navlinks{ display:flex; gap: 30px; font-size: 0.92rem; color: var(--text-dim); }
+  .navlinks a{ transition: color .2s; }
+  .navlinks a:hover{ color: var(--text); }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    transition: all .2s;
   }
-  .logo-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--flutter);
-    animation: blink 2s infinite;
-  }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    font-size: 13px;
-    color: var(--text2);
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .nav-links a {
-    color: var(--text2);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--flutter); }
-  .nav-cta {
-    padding: 8px 20px;
-    background: transparent;
-    border: 1px solid var(--flutter);
-    border-radius: 6px;
-    color: var(--flutter);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    cursor: none;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  .nav-cta:hover { background: rgba(84,197,248,0.1); }
+  .btn.primary{ background: var(--grad); border: none; color: #fff; font-weight:500; }
+  .btn.primary:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+  .btn:not(.primary):hover{ border-color: var(--violet); background: rgba(124,108,240,0.08); }
+  @media (max-width: 720px){ .navlinks{ display:none; } }
 
   /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 120px 40px 80px;
-    position: relative;
-    overflow: hidden;
+  .hero{ padding: 92px 0 70px; }
+  .status{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-dim);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; margin-bottom: 28px;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
+  .status i{ width:7px; height:7px; border-radius:50%; background:#5be07a; box-shadow: 0 0 8px #5be07a; display:inline-block; }
+  .hero h1{ font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; }
+  .hero h1 .accent{ background: var(--grad); -webkit-background-clip:text; background-clip:text; color: transparent; }
+  .hero .role{
+    font-family: var(--font-mono); color: var(--text-dim); font-size: 1.05rem;
+    margin: 18px 0 22px;
   }
-  .hero-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-  }
-  .orb1 {
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(124,106,247,0.18) 0%, transparent 70%);
-    top: -100px; right: -100px;
-    animation: drift1 12s ease-in-out infinite;
-  }
-  .orb2 {
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(84,197,248,0.12) 0%, transparent 70%);
-    bottom: 0; left: 10%;
-    animation: drift2 14s ease-in-out infinite;
-  }
-  .orb3 {
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(0,180,171,0.08) 0%, transparent 70%);
-    top: 30%; left: 40%;
-    animation: drift1 10s ease-in-out infinite reverse;
-  }
-  @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
-  @keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+  .hero p.lede{ max-width: 620px; color: var(--text-dim); font-size: 1.04rem; }
+  .hero .cta-row{ display:flex; gap:14px; margin-top:36px; flex-wrap: wrap; }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
+  .stat-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:1px;
+    margin-top: 64px; border: 1px solid var(--line); border-radius: var(--radius); overflow:hidden;
+    background: var(--line);
   }
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--flutter);
-    border: 1px solid rgba(84,197,248,0.25);
-    border-radius: 20px;
-    padding: 5px 14px;
-    margin-bottom: 28px;
-    animation: fadeUp 0.6s ease both;
-  }
-  .hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--flutter);
-    border-radius: 50%;
-  }
-  h1 {
-    font-family: 'Clash Display', sans-serif;
-    font-size: clamp(52px, 8vw, 96px);
-    font-weight: 700;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
-    margin-bottom: 8px;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .h1-name { color: var(--text); }
-  .h1-accent {
-    background: linear-gradient(135deg, var(--flutter) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .hero-title {
-    font-family: 'Clash Display', sans-serif;
-    font-size: clamp(18px, 2.5vw, 26px);
-    font-weight: 500;
-    color: var(--text2);
-    margin-bottom: 28px;
-    letter-spacing: -0.01em;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-desc {
-    max-width: 560px;
-    color: var(--text2);
-    font-size: 15px;
-    line-height: 1.75;
-    margin-bottom: 40px;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-  .hero-ctas {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-  .btn-primary {
-    padding: 12px 28px;
-    background: var(--flutter);
-    color: #000;
-    font-weight: 600;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: none;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(84,197,248,0.3); }
-  .btn-secondary {
-    padding: 12px 28px;
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: none;
-  }
-  .btn-secondary:hover { border-color: var(--flutter); color: var(--flutter); transform: translateY(-2px); }
+  .stat{ background: var(--bg-raised); padding: 22px 20px; }
+  .stat .num{ font-family: var(--font-display); font-size: 1.9rem; font-weight:700; background: var(--grad); -webkit-background-clip:text; background-clip:text; color: transparent; }
+  .stat .lbl{ font-size: 0.82rem; color: var(--text-faint); margin-top:4px; }
+  @media (max-width: 720px){ .stat-grid{ grid-template-columns: repeat(2,1fr); } }
 
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-    animation: fadeUp 0.6s 0.5s ease both;
-  }
-  .stat-item {}
-  .stat-num {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--text3);
-    margin-top: 4px;
-    font-family: 'JetBrains Mono', monospace;
+  .stackstrip{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 30px; }
+  .chip{
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim);
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px;
   }
 
-  /* FLOATING TECH PILLS */
-  .tech-float {
-    position: absolute;
-    right: 40px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 1;
-    animation: fadeUp 0.6s 0.6s ease both;
+  /* SECTION HEADS as function signatures */
+  .sec-head{ margin-bottom: 44px; }
+  .sec-head .fn{
+    font-family: var(--font-mono); font-size: 0.85rem; color: var(--violet);
+    margin-bottom: 10px;
   }
-  .tech-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 40px;
-    font-size: 13px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text2);
-    white-space: nowrap;
-    transition: all 0.3s;
-  }
-  .tech-pill:hover { border-color: var(--flutter); color: var(--text); }
-  .tech-pill-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .sec-head .fn .kw{ color: var(--cyan); }
+  .sec-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .sec-head p{ color: var(--text-dim); margin-top:10px; max-width: 560px; }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  section.block{ padding: 90px 0; border-top: 1px solid var(--line); }
 
-  /* SECTION BASICS */
-  section { position: relative; z-index: 1; }
-  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--flutter);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
+  .about-grid p{ color: var(--text-dim); }
+  .about-grid p + p{ margin-top: 14px; }
+  .about-card{
+    background: var(--bg-card); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim);
   }
-  .section-label::before {
-    content: '';
-    width: 24px;
-    height: 1px;
-    background: var(--flutter);
-  }
-  .section-title {
-    font-family: 'Clash Display', sans-serif;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    color: var(--text2);
-    max-width: 500px;
-    margin-bottom: 60px;
-    line-height: 1.7;
-  }
+  .about-card .line{ display:flex; gap:10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .about-card .line:last-child{ border-bottom:none; }
+  .about-card .k{ color: var(--text-faint); width: 108px; flex-shrink:0; }
+  .about-card .v{ color: var(--text); }
+  @media (max-width: 800px){ .about-grid{ grid-template-columns: 1fr; } }
 
   /* SKILLS */
-  #skills { background: var(--bg2); }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+  .skill-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill-card{
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 26px; transition: border-color .2s, transform .2s;
   }
-  .skill-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
+  .skill-card:hover{ border-color: var(--line-strong); transform: translateY(-2px); }
+  .skill-card .top{ display:flex; align-items:center; gap:12px; margin-bottom: 14px; }
+  .skill-card .ic{ font-size: 1.3rem; }
+  .skill-card h3{ font-size: 1.02rem; }
+  .skill-card .tag{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); }
+  .skill-card .items{ display:flex; flex-wrap:wrap; gap:7px; margin-top: 14px; }
+  .skill-card .items span{
+    font-size: 0.76rem; color: var(--text-dim); background: rgba(140,150,220,0.06);
+    border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px;
   }
-  .skill-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .skill-card:hover { border-color: var(--border2); transform: translateY(-4px); }
-  .skill-card.flutter-card::before { background: radial-gradient(circle at top left, rgba(84,197,248,0.06), transparent 60%); }
-  .skill-card.flutter-card:hover::before { opacity: 1; }
-  .skill-card.node-card::before { background: radial-gradient(circle at top left, rgba(104,160,99,0.06), transparent 60%); }
-  .skill-card.node-card:hover::before { opacity: 1; }
-  .skill-card.tools-card::before { background: radial-gradient(circle at top left, rgba(124,106,247,0.06), transparent 60%); }
-  .skill-card.tools-card:hover::before { opacity: 1; }
-
-  .skill-card-icon {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-    font-size: 20px;
-  }
-  .skill-card-title {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
-  }
-  .skill-card-sub {
-    font-size: 12px;
-    color: var(--text3);
-    font-family: 'JetBrains Mono', monospace;
-    margin-bottom: 20px;
-  }
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .stag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    border: 1px solid;
-  }
-  .stag-flutter { background: rgba(84,197,248,0.08); border-color: rgba(84,197,248,0.2); color: var(--flutter); }
-  .stag-dart { background: rgba(0,180,171,0.08); border-color: rgba(0,180,171,0.2); color: var(--dart); }
-  .stag-node { background: rgba(104,160,99,0.08); border-color: rgba(104,160,99,0.2); color: var(--node); }
-  .stag-purple { background: rgba(124,106,247,0.08); border-color: rgba(124,106,247,0.2); color: var(--accent2); }
-  .stag-gray { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--text2); }
+  @media (max-width: 800px){ .skill-grid{ grid-template-columns: 1fr; } }
 
   /* EXPERIENCE */
-  #experience { background: var(--bg); }
-  .exp-list { display: flex; flex-direction: column; gap: 0; }
-  .exp-item {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 40px;
-    padding: 48px 0;
-    border-bottom: 1px solid var(--border);
-    position: relative;
+  .timeline{ position: relative; padding-left: 30px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background: var(--line-strong); }
+  .job{ position:relative; padding-bottom: 52px; }
+  .job:last-child{ padding-bottom:0; }
+  .job::before{
+    content:""; position:absolute; left:-30px; top:5px; width:11px; height:11px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--violet); box-shadow: 0 0 0 4px rgba(124,108,240,0.12);
   }
-  .exp-item:first-child { padding-top: 0; }
-  .exp-left {}
-  .exp-period {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text3);
-    margin-bottom: 8px;
-    letter-spacing: 0.04em;
-  }
-  .exp-company {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .exp-location {
-    font-size: 12px;
-    color: var(--text3);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .exp-right {}
-  .exp-role {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-    color: var(--text);
-  }
-  .exp-highlights {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .exp-highlights li {
-    color: var(--text2);
-    font-size: 14px;
-    line-height: 1.6;
-    padding-left: 18px;
-    position: relative;
-  }
-  .exp-highlights li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--flutter);
-    font-size: 10px;
-    top: 4px;
-  }
-  .exp-highlights strong { color: var(--text); font-weight: 500; }
-  .exp-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 20px;
-  }
-  .exp-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    color: var(--text3);
-  }
-  .exp-current {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--flutter);
-    background: rgba(84,197,248,0.08);
-    border: 1px solid rgba(84,197,248,0.2);
-    border-radius: 20px;
-    padding: 3px 10px;
-    margin-top: 8px;
-  }
-  .exp-current::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--flutter);animation:blink 2s infinite; }
+  .job.current::before{ border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(79,216,232,0.15); }
+  .job .meta{ display:flex; flex-wrap:wrap; gap:10px 16px; align-items:baseline; margin-bottom: 6px; }
+  .job .period{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); }
+  .job .place{ font-family: var(--font-display); font-size: 1.2rem; font-weight:600; }
+  .job .locrole{ color: var(--text-dim); font-size: 0.92rem; margin-bottom: 16px; }
+  .job ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .job li{ color: var(--text-dim); font-size: 0.95rem; padding-left: 18px; position: relative; }
+  .job li::before{ content:"▸"; position:absolute; left:0; color: var(--violet); }
+  .job li b{ color: var(--text); font-weight:600; }
+  .job .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 16px; }
+  .job .tags span{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); border:1px solid var(--line); padding: 4px 10px; border-radius: 6px; }
 
   /* PROJECTS */
-  #projects { background: var(--bg2); }
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+  .proj-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proj-card{
+    background: var(--bg-card); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display:flex; flex-direction:column; transition: transform .2s, border-color .2s;
   }
-  .project-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px;
-    transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(84,197,248,0.05), transparent 60%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .project-card:hover { border-color: rgba(84,197,248,0.25); transform: translateY(-6px); }
-  .project-card:hover::after { opacity: 1; }
-  .project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 16px;
-  }
-  .project-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-  }
-  .project-links { display: flex; gap: 8px; }
-  .project-link {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: var(--text2);
-    font-size: 14px;
-    transition: all 0.2s;
-  }
-  .project-link:hover { border-color: var(--flutter); color: var(--flutter); }
-  .project-name {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .project-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--flutter);
-    margin-bottom: 12px;
-  }
-  .project-desc {
-    font-size: 14px;
-    color: var(--text2);
-    line-height: 1.65;
-    flex: 1;
-    margin-bottom: 20px;
-  }
-  .project-stats {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .pstat {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text3);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .pstat strong { color: var(--flutter); font-size: 13px; }
-  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ptech {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 3px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    color: var(--text3);
-  }
+  .proj-card:hover{ transform: translateY(-3px); border-color: var(--line-strong); }
+  .proj-card .head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 6px; }
+  .proj-card .ic{ font-size: 1.6rem; }
+  .proj-card .durlabel{ font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); border:1px solid var(--line); padding:3px 9px; border-radius:6px; }
+  .proj-card h3{ font-size: 1.15rem; margin-top: 10px; }
+  .proj-card .kicker{ font-family: var(--font-mono); font-size: 0.76rem; color: var(--violet); margin-bottom: 4px; }
+  .proj-card ul{ list-style:none; margin: 14px 0; display:flex; flex-direction:column; gap:8px; flex-grow:1; }
+  .proj-card li{ color: var(--text-dim); font-size: 0.88rem; padding-left:16px; position:relative; }
+  .proj-card li::before{ content:"—"; position:absolute; left:0; color: var(--text-faint); }
+  .proj-card .metrics{ display:flex; gap:10px; flex-wrap:wrap; margin: 4px 0 14px; }
+  .proj-card .metrics b{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); }
+  .proj-card .tags{ display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:14px; border-top: 1px dashed var(--line); }
+  .proj-card .tags span{ font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); }
+  @media (max-width: 800px){ .proj-grid{ grid-template-columns: 1fr; } }
 
-  /* GITHUB */
-  #github { background: var(--bg); }
-  .github-inner {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 48px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
+  /* GITHUB CTA */
+  .gh-cta{
+    display:flex; align-items:center; justify-content:space-between; gap: 30px;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 40px; flex-wrap: wrap;
   }
-  .github-left {}
-  .gh-title {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 12px;
-  }
-  .gh-handle {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    color: var(--flutter);
-    margin-bottom: 16px;
-  }
-  .gh-desc { color: var(--text2); font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
-  .gh-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 24px;
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 14px;
-    transition: all 0.2s;
-    cursor: none;
-  }
-  .gh-btn:hover { border-color: var(--flutter); color: var(--flutter); transform: translateY(-2px); }
-  .github-right {}
-  .gh-stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .gh-stat-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-  }
-  .gh-stat-num {
-    font-family: 'Clash Display', sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--flutter), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .gh-stat-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--text3);
-    margin-top: 6px;
-  }
+  .gh-cta h3{ font-size: 1.3rem; margin-bottom: 8px; }
+  .gh-cta p{ color: var(--text-dim); max-width: 460px; font-size: 0.95rem; }
+  .gh-stats{ display:flex; gap: 34px; }
+  .gh-stats .num{ font-family: var(--font-display); font-weight:700; font-size: 1.5rem; background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gh-stats .lbl{ font-size: 0.76rem; color: var(--text-faint); }
 
-  /* CONTACT */
-  #contact { background: var(--bg2); }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: start;
+  /* CONTACT / FOOTER */
+  footer{ padding: 90px 0 50px; border-top: 1px solid var(--line); }
+  .contact-head h2{ font-size: clamp(2rem, 5vw, 3rem); max-width: 640px; }
+  .contact-links{ display:flex; gap: 16px; flex-wrap:wrap; margin: 34px 0 56px; }
+  .contact-links a{
+    display:flex; align-items:center; gap:10px;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 20px; font-size: 0.92rem; transition: border-color .2s, transform .2s;
   }
-  .contact-left .section-sub { margin-bottom: 32px; }
-  .contact-links { display: flex; flex-direction: column; gap: 12px; }
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 18px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text);
-    transition: all 0.2s;
-    cursor: none;
-  }
-  .contact-link:hover { border-color: var(--flutter); transform: translateX(6px); }
-  .contact-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .contact-link-text {}
-  .contact-link-label { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
-  .contact-link-value { font-size: 14px; color: var(--text); margin-top: 1px; }
-
-  .contact-right {}
-  .info-block {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px;
-  }
-  .info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
-  }
-  .info-row:last-child { border-bottom: none; }
-  .info-key { color: var(--text3); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-  .info-val { color: var(--text); font-weight: 500; }
-  .avail-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--dart);
-    background: rgba(0,180,171,0.1);
-    border: 1px solid rgba(0,180,171,0.25);
-    border-radius: 20px;
-    padding: 3px 10px;
-  }
-  .avail-badge::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--dart);animation:blink 2s infinite; }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--text3);
-    font-family: 'JetBrains Mono', monospace;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* SCROLL REVEAL */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @media (max-width: 900px) {
-    nav { padding: 0 20px; }
-    .nav-links { display: none; }
-    .hero { padding: 100px 20px 60px; }
-    .tech-float { display: none; }
-    .section-wrap { padding: 70px 20px; }
-    .exp-item { grid-template-columns: 1fr; gap: 16px; }
-    .github-inner { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 8px; text-align: center; }
-  }
-
-  /* Restore native cursor/tap behavior on touch & coarse-pointer devices */
-  @media (pointer: coarse) {
-    body, .btn-primary, .btn-secondary, .nav-cta, .gh-btn, .contact-link {
-      cursor: auto !important;
-    }
-    .cursor, .cursor-ring { display: none !important; }
-  }
+  .contact-links a:hover{ border-color: var(--violet); transform: translateY(-2px); }
+  .meta-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding-top: 34px; border-top: 1px solid var(--line); }
+  .meta-grid .k{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); margin-bottom:6px; }
+  .meta-grid .v{ font-size: 0.92rem; }
+  .footbar{ display:flex; justify-content: space-between; align-items:center; margin-top: 50px; font-size: 0.8rem; color: var(--text-faint); flex-wrap:wrap; gap: 10px; }
+  @media (max-width: 800px){ .meta-grid{ grid-template-columns: repeat(2,1fr); } }
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<header>
+  <nav class="wrap">
+    <div class="logo">vancha<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn primary" href="mailto:vanchaomer06@gmail.com">Hire me</a>
+  </nav>
+</header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <span class="logo-dot"></span>
-    Vancha.dev
-  </div>
-  <div class="nav-links">
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#github">GitHub</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <a href="mailto:vanchaomer06@gmail.com" class="nav-cta">Hire Me</a>
-</nav>
-
-<!-- HERO -->
 <section class="hero">
-  <div class="hero-bg">
-    <div class="hero-orb orb1"></div>
-    <div class="hero-orb orb2"></div>
-    <div class="hero-orb orb3"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-tag">Available for opportunities</div>
-    <h1>
-      <span class="h1-name">Vancha</span><br>
-      <span class="h1-accent">Omer</span>
-    </h1>
-    <div class="hero-title">Flutter Developer · Full-Stack Engineer</div>
-    <p class="hero-desc">
-      4+ years crafting cross-platform mobile experiences with Flutter &amp; Dart.
-      Node.js backend developer specialising in REST APIs, payment systems,
-      and real-time data. Currently shipping at Atoa Payments.
-    </p>
-    <div class="hero-ctas">
-      <a href="https://github.com/VanchaDeveloper" target="_blank" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        View GitHub
-      </a>
-      <a href="#contact" class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Get in touch
-      </a>
+  <div class="wrap">
+    <div class="status"><i></i> Available for opportunities</div>
+    <h1>Vancha Omer<br><span class="accent">builds Flutter apps</span><br>that move money.</h1>
+    <div class="role">Software Developer — Flutter · Node.js · Payments</div>
+    <p class="lede">4+ years shipping cross-platform Flutter apps and the Node.js APIs behind them, with hands-on fintech experience at Atoa Payments. Currently deepening DSA and system design, and using AI-assisted tooling (Copilot, Claude Code) to move faster without cutting corners.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/VanchaDeveloper" target="_blank" rel="noopener">GitHub profile</a>
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">4+</div>
-        <div class="stat-label">Years of experience</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">3+</div>
-        <div class="stat-label">Apps shipped</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">10+</div>
-        <div class="stat-label">Merchant integrations</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">100s</div>
-        <div class="stat-label">Daily transactions</div>
-      </div>
-    </div>
-  </div>
 
-  <div class="tech-float">
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#54c5f8"></span>Flutter</div>
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#00b4ab"></span>Dart</div>
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#68a063"></span>Node.js</div>
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#336791"></span>PostgreSQL</div>
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#FF6B35"></span>Firebase</div>
-    <div class="tech-pill"><span class="tech-pill-dot" style="background:#7c6af7"></span>TypeScript</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num">4+</div><div class="lbl">Years of experience</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Production apps shipped</div></div>
+      <div class="stat"><div class="num">10+</div><div class="lbl">Merchant integrations</div></div>
+      <div class="stat"><div class="num">1k+</div><div class="lbl">App downloads</div></div>
+    </div>
+
+    <div class="stackstrip">
+      <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">flutter_bloc</span>
+      <span class="chip">Riverpod</span><span class="chip">Node.js</span><span class="chip">TypeScript</span>
+      <span class="chip">Express.js</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span>
+      <span class="chip">Docker</span><span class="chip">AWS</span>
+    </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-wrap">
-    <div class="section-label reveal">Expertise</div>
-    <h2 class="section-title reveal">What I build with</h2>
-    <p class="section-sub reveal">Deep expertise in Flutter mobile development with solid backend skills in Node.js and Firebase.</p>
-    <div class="skills-grid">
-      <div class="skill-card flutter-card reveal">
-        <div class="skill-card-icon" style="background:rgba(84,197,248,0.1);">📱</div>
-        <div class="skill-card-title">Flutter & Mobile</div>
-        <div class="skill-card-sub">// Primary expertise</div>
-        <div class="skill-tags">
-          <span class="stag stag-flutter">Flutter</span>
-          <span class="stag stag-dart">Dart</span>
-          <span class="stag stag-flutter">Bloc</span>
-          <span class="stag stag-dart">Provider</span>
-          <span class="stag stag-flutter">Flutter UI/UX</span>
-          <span class="stag stag-dart">Clean Architecture</span>
-          <span class="stag stag-flutter">Routing</span>
-          <span class="stag stag-dart">Native SDK</span>
-        </div>
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="fn"><span class="kw">const</span> about = () =></div>
+      <h2>Full-stack, Flutter-first</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I build cross-platform mobile applications in Flutter and the backend services in Node.js that power them, with hands-on work in payments and fintech systems — REST API design, microservices, and real-time data synchronization.</p>
+        <p>At Atoa Payments I work across the stack: shipping Flutter apps with Clean Architecture and BLoC, building Express.js APIs with JWT auth and rate limiting, and hardening payment gateway flows with retry logic and transaction monitoring. Before that, I spent a year and a half at Publicis Sapient building production Flutter apps for enterprise clients.</p>
+        <p>Right now I'm deepening my data structures, algorithms, and system design fundamentals, and I lean on GitHub Copilot, ChatGPT, and Claude Code to move faster on the parts of the job that don't need to be handwritten.</p>
       </div>
-      <div class="skill-card node-card reveal">
-        <div class="skill-card-icon" style="background:rgba(104,160,99,0.1);">⚙️</div>
-        <div class="skill-card-title">Backend & APIs</div>
-        <div class="skill-card-sub">// Node.js + databases</div>
-        <div class="skill-tags">
-          <span class="stag stag-node">Node.js</span>
-          <span class="stag stag-node">Express.js</span>
-          <span class="stag stag-node">REST APIs</span>
-          <span class="stag stag-gray">TypeScript</span>
-          <span class="stag stag-node">PostgreSQL</span>
-          <span class="stag stag-gray">Firebase</span>
-          <span class="stag stag-node">Microservices</span>
-        </div>
-      </div>
-      <div class="skill-card tools-card reveal">
-        <div class="skill-card-icon" style="background:rgba(124,106,247,0.1);">🛠</div>
-        <div class="skill-card-title">Tools & DevOps</div>
-        <div class="skill-card-sub">// Shipping &amp; automation</div>
-        <div class="skill-tags">
-          <span class="stag stag-purple">CI/CD</span>
-          <span class="stag stag-gray">Docker</span>
-          <span class="stag stag-gray">AWS</span>
-          <span class="stag stag-gray">Git</span>
-          <span class="stag stag-purple">Postman</span>
-          <span class="stag stag-gray">Jira</span>
-          <span class="stag stag-purple">Claude Code</span>
-          <span class="stag stag-gray">Copilot</span>
-          <span class="stag stag-purple">Agile/Scrum</span>
-        </div>
+      <div class="about-card">
+        <div class="line"><span class="k">location</span><span class="v">Delhi, India</span></div>
+        <div class="line"><span class="k">role</span><span class="v">Software Developer</span></div>
+        <div class="line"><span class="k">company</span><span class="v">Atoa Payments Limited</span></div>
+        <div class="line"><span class="k">stack</span><span class="v">Flutter · Node.js</span></div>
+        <div class="line"><span class="k">education</span><span class="v">B.Tech, CSE — Panjab University</span></div>
+        <div class="line"><span class="k">languages</span><span class="v">English, Hindi</span></div>
+        <div class="line"><span class="k">status</span><span class="v">Open to work</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-wrap">
-    <div class="section-label reveal">Career</div>
-    <h2 class="section-title reveal">Work history</h2>
-    <p class="section-sub reveal">4+ years across fintech and enterprise, building production apps used by real people.</p>
-    <div class="exp-list">
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="fn"><span class="kw">export</span> skills.list()</div>
+      <h2>What I build with</h2>
+      <p>Deep expertise in Flutter mobile development, backed by production Node.js and payments infrastructure experience.</p>
+    </div>
+    <div class="skill-grid">
 
-      <div class="exp-item reveal">
-        <div class="exp-left">
-          <div class="exp-period">May 2023 — Present</div>
-          <div class="exp-company">Atoa Payment Limited</div>
-          <div class="exp-location">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Delhi, India
-          </div>
-          <div class="exp-current">Current</div>
-        </div>
-        <div class="exp-right">
-          <div class="exp-role">Software Developer</div>
-          <ul class="exp-highlights">
-            <li>Engineered and deployed <strong>3+ cross-platform apps</strong> using Flutter and Dart, improving performance by 20%.</li>
-            <li>Built and maintained <strong>Node.js REST APIs</strong> with Express.js and Firebase integrations, boosting real-time data sync by 30%.</li>
-            <li>Automated <strong>CI/CD release pipelines</strong> for Play Store & App Store, cutting deployment cycles by 40%.</li>
-            <li>Integrated payment gateways and <strong>optimised secure transactions</strong>, enhancing user trust and reducing failures.</li>
-            <li>Conducted code reviews and implemented <strong>error monitoring</strong>, reducing app crash rates by 25%.</li>
-          </ul>
-          <div class="exp-badges">
-            <span class="exp-badge">Flutter</span>
-            <span class="exp-badge">Node.js</span>
-            <span class="exp-badge">Firebase</span>
-            <span class="exp-badge">PostgreSQL</span>
-            <span class="exp-badge">CI/CD</span>
-            <span class="exp-badge">Payment SDKs</span>
-          </div>
+      <div class="skill-card">
+        <div class="top"><span class="ic">📱</span><div><h3>Flutter &amp; Mobile</h3><div class="tag">// primary expertise</div></div></div>
+        <div class="items">
+          <span>Flutter SDK</span><span>Dart</span><span>flutter_bloc (BLoC)</span><span>Provider</span>
+          <span>Riverpod</span><span>Clean Architecture</span><span>MVVM</span><span>Repository Pattern</span>
+          <span>GetIt / DI</span><span>GoRouter</span><span>AutoRoute</span><span>Localization</span>
+          <span>Deep Linking</span><span>Platform Channels</span><span>FCM</span><span>Crashlytics</span>
         </div>
       </div>
 
-      <div class="exp-item reveal">
-        <div class="exp-left">
-          <div class="exp-period">Nov 2021 — Apr 2023</div>
-          <div class="exp-company">Publicis Sapient</div>
-          <div class="exp-location">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Gurgaon, India
-          </div>
+      <div class="skill-card">
+        <div class="top"><span class="ic">⚡</span><div><h3>Performance &amp; Testing</h3><div class="tag">// shipping quality</div></div></div>
+        <div class="items">
+          <span>Flutter DevTools</span><span>Widget Rebuild Optimization</span><span>Image Caching</span>
+          <span>Isolates</span><span>Startup Time</span><span>Memory Profiling</span>
+          <span>Unit Testing</span><span>Widget Testing</span><span>Integration Testing</span>
+          <span>Mocktail</span><span>Mockito</span>
         </div>
-        <div class="exp-right">
-          <div class="exp-role">Mobile Solutions Developer</div>
-          <ul class="exp-highlights">
-            <li>Developed and maintained <strong>Flutter apps with clean architecture</strong> and reusable components, reducing technical debt.</li>
-            <li>Integrated REST APIs and Firebase services for <strong>seamless data flow</strong> and real-time updates.</li>
-            <li>Participated in Agile ceremonies (sprint planning, retrospectives), improving team velocity.</li>
-            <li>Performed QA testing and issue triage, <strong>improving application stability by 15%</strong>.</li>
-          </ul>
-          <div class="exp-badges">
-            <span class="exp-badge">Flutter</span>
-            <span class="exp-badge">REST APIs</span>
-            <span class="exp-badge">Firebase</span>
-            <span class="exp-badge">Agile</span>
-            <span class="exp-badge">QA</span>
-          </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="top"><span class="ic">⚙️</span><div><h3>Backend &amp; APIs</h3><div class="tag">// Node.js services</div></div></div>
+        <div class="items">
+          <span>Node.js</span><span>TypeScript</span><span>JavaScript</span><span>Express.js</span>
+          <span>REST APIs</span><span>JWT Auth</span><span>OAuth</span><span>WebSockets</span>
+          <span>Microservices</span><span>Background Jobs</span><span>Rate Limiting</span><span>Caching</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="top"><span class="ic">🗄</span><div><h3>Data &amp; Infrastructure</h3><div class="tag">// storage &amp; deploy</div></div></div>
+        <div class="items">
+          <span>PostgreSQL</span><span>Firebase</span><span>Hive</span><span>Drift</span>
+          <span>Isar</span><span>Docker</span><span>Docker Compose</span><span>AWS</span>
+        </div>
+      </div>
+
+      <div class="skill-card" style="grid-column: 1 / -1;">
+        <div class="top"><span class="ic">🛠</span><div><h3>DevOps &amp; Tools</h3><div class="tag">// automation &amp; workflow</div></div></div>
+        <div class="items">
+          <span>CI/CD</span><span>GitHub Actions</span><span>Fastlane</span><span>Git</span>
+          <span>Postman</span><span>Jira</span><span>Agile/Scrum</span><span>GitHub Copilot</span>
+          <span>ChatGPT</span><span>Claude Code</span>
         </div>
       </div>
 
@@ -1023,237 +372,162 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-wrap">
-    <div class="section-label reveal">Work</div>
-    <h2 class="section-title reveal">Featured projects</h2>
-    <p class="section-sub reveal">Production apps and tools powering real transactions for real users.</p>
-    <div class="projects-grid">
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="fn"><span class="kw">for</span> job <span class="kw">in</span> career.history</div>
+      <h2>Work history</h2>
+      <p>4+ years across fintech and enterprise consulting, building production apps used by real people.</p>
+    </div>
 
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon" style="background:rgba(124,106,247,0.1);">🔌</div>
-          <div class="project-links">
-            <a href="https://pub.dev/packages/atoa_sdk" target="_blank" class="project-link" title="View on pub.dev">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.24L19.5 8 12 11.76 4.5 8 12 4.24zM4 9.62l7 3.5v7.14l-7-3.5V9.62zm9 10.64v-7.14l7-3.5v7.14l-7 3.5z"/></svg>
-            </a>
-            <a href="https://github.com/ATOAPaymentsLimited/flutter_atoa_sdk" target="_blank" class="project-link" title="View on GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
+    <div class="timeline">
+      <div class="job current">
+        <div class="meta">
+          <span class="period">MAY 2023 — PRESENT</span>
         </div>
-        <div class="project-sub">Cross-platform SDK · atoa_sdk on pub.dev</div>
-        <div class="project-name">Payment SDK</div>
-        <p class="project-desc">Published Flutter package (atoa_sdk) with tokenization, encryption, and simple API integration for merchant payment flows. Enabled 10+ merchant partners.</p>
-        <div class="project-stats">
-          <div class="pstat"><strong>10+</strong> merchants</div>
-          <div class="pstat"><strong>MIT</strong> licensed</div>
-        </div>
-        <div class="project-tech">
-          <span class="ptech">Flutter</span>
-          <span class="ptech">Dio</span>
-          <span class="ptech">Provider</span>
-          <span class="ptech">Tokenization</span>
-          <span class="ptech">Encryption</span>
-        </div>
+        <div class="place">Atoa Payments Limited</div>
+        <div class="locrole">Software Developer · Delhi, India</div>
+        <ul>
+          <li>Engineered and shipped <b>multiple production Flutter apps</b> using Clean Architecture, BLoC, dependency injection, and reusable UI components across Android and iOS.</li>
+          <li>Improved app performance by <b>20%</b> by profiling with Flutter DevTools, cutting unnecessary widget rebuilds, and optimizing image caching and rendering on low-end devices.</li>
+          <li>Built and maintained <b>Node.js REST APIs</b> with Express.js, JWT auth, and rate limiting — increasing real-time data sync throughput by <b>30%</b>.</li>
+          <li>Implemented secure payment gateway flows with retry mechanisms and transaction monitoring, <b>reducing payment failures</b> and improving reliability.</li>
+          <li>Automated Play Store and App Store release pipelines with CI/CD and Fastlane, cutting deployment cycles by <b>40%</b>.</li>
+          <li>Led code reviews, mentored junior developers, and introduced structured crash analytics — reducing crash rates by <b>25%</b>.</li>
+        </ul>
+        <div class="tags"><span>Flutter</span><span>Node.js</span><span>Firebase</span><span>PostgreSQL</span><span>CI/CD</span><span>Payment SDKs</span></div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon" style="background:rgba(84,197,248,0.1);">💳</div>
-          <div class="project-links">
-            <a href="https://play.google.com/store/apps/details?id=com.atoa.merchant&hl=en_IN" target="_blank" class="project-link" title="View on Google Play">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </a>
-            <span class="project-link" title="Codebase is proprietary — not publicly hosted">🔒</span>
-          </div>
+      <div class="job">
+        <div class="meta">
+          <span class="period">NOV 2021 — APR 2023</span>
         </div>
-        <div class="project-sub">Atoa Pay & Atoa Business</div>
-        <div class="project-name">Payment Platform</div>
-        <p class="project-desc">Secure payment platform supporting QR codes, cards, and link-based transfers with invoicing. Real transactions at scale.</p>
-        <div class="project-stats">
-          <div class="pstat"><strong>100s</strong> daily txns</div>
-          <div class="pstat"><strong>1K+</strong> downloads</div>
-          <div class="pstat"><strong>4.8★</strong> Play Store</div>
-        </div>
-        <div class="project-tech">
-          <span class="ptech">Flutter</span>
-          <span class="ptech">Node.js</span>
-          <span class="ptech">PostgreSQL</span>
-          <span class="ptech">Payment Gateway</span>
-        </div>
+        <div class="place">Publicis Sapient</div>
+        <div class="locrole">Senior Mobile Solutions Developer · Gurgaon, India</div>
+        <ul>
+          <li>Built and maintained production Flutter apps using Clean Architecture, MVVM, and repository patterns, <b>reducing technical debt</b> across releases.</li>
+          <li>Integrated REST APIs, Firebase services, deep linking, localization, and push notifications for seamless, real-time data flow.</li>
+          <li>Owned QA testing, issue triage, and release validation — improving application stability by <b>15%</b> and reducing production defects.</li>
+          <li>Drove technical decisions and sprint planning with product, backend, and QA teams; contributed to architecture discussions and code review standards.</li>
+        </ul>
+        <div class="tags"><span>Flutter</span><span>REST APIs</span><span>Firebase</span><span>Agile</span><span>QA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="fn"><span class="kw">export default</span> projects</div>
+      <h2>Featured projects</h2>
+      <p>Production apps and client work — from a live payments platform to an interview-grade Flutter build.</p>
+    </div>
+
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="head"><span class="ic">📊</span><span class="durlabel">independent</span></div>
+        <div class="kicker">SpendWise</div>
+        <h3>Expense-tracking app</h3>
+        <ul>
+          <li>Production-quality Flutter app built with Clean Architecture, flutter_bloc, and GetIt for dependency injection.</li>
+          <li>Data visualizations with fl_chart, shimmer loading states, and flutter_animate transitions.</li>
+          <li>Modular feature structure, repository abstractions, and testable business logic with GoRouter navigation.</li>
+          <li>Unit and widget tests for core flows; UI optimized for smooth scrolling.</li>
+        </ul>
+        <div class="tags"><span>flutter_bloc</span><span>GetIt</span><span>fl_chart</span><span>GoRouter</span></div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon" style="background:rgba(0,180,171,0.1);">✈️</div>
-          <div class="project-links">
-            <span class="project-link" title="Proprietary — production codebase, not publicly hosted">🔒</span>
-          </div>
-        </div>
-        <div class="project-sub">OTA Thailand</div>
-        <div class="project-name">Flight Booking App</div>
-        <p class="project-desc">Cross-platform OTA app with push notifications, real-time flight data, and payment gateway integration using clean architecture.</p>
-        <div class="project-stats">
-          <div class="pstat"><strong>Real-time</strong> flight data</div>
-          <div class="pstat"><strong>Push</strong> notifications</div>
-        </div>
-        <div class="project-tech">
-          <span class="ptech">Flutter</span>
-          <span class="ptech">Firebase</span>
-          <span class="ptech">Clean Arch</span>
-          <span class="ptech">Payment API</span>
-        </div>
+      <div class="proj-card">
+        <div class="head"><span class="ic">💳</span><span class="durlabel">at Atoa</span></div>
+        <div class="kicker">Atoa Pay &amp; Atoa Business</div>
+        <h3>Payment platform</h3>
+        <ul>
+          <li>Secure payment platform supporting QR codes, card payments, and payment links.</li>
+          <li>Built with Flutter, Node.js, and PostgreSQL with secure API integrations, error handling, and monitoring.</li>
+        </ul>
+        <div class="metrics"><b>1,000+</b>&nbsp;downloads &nbsp;·&nbsp; <b>100s</b>&nbsp;daily transactions</div>
+        <div class="tags"><span>Flutter</span><span>Node.js</span><span>PostgreSQL</span><span>Payment Gateway</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="head"><span class="ic">✈️</span><span class="durlabel">9 months</span></div>
+        <div class="kicker">Client Project</div>
+        <h3>OTA flight booking app</h3>
+        <ul>
+          <li>Spearheaded the booking flow, increasing customer retention by <b>~15%</b>.</li>
+          <li>Integrated real-time flight data APIs with caching, cutting load times by <b>30%</b>.</li>
+          <li>Designed a scalable backend and optimized UI/UX, contributing to a <b>20%</b> rise in daily active users.</li>
+        </ul>
+        <div class="tags"><span>Flutter</span><span>Firebase</span><span>Clean Arch</span><span>Payment API</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="head"><span class="ic">🔌</span><span class="durlabel">1 month</span></div>
+        <div class="kicker">Client Project</div>
+        <h3>Payment SDK</h3>
+        <ul>
+          <li>Secure Flutter Payment SDK with tokenization and native Android/iOS platform-channel integrations.</li>
+          <li>API interfaces for multiple gateways, expanding compatibility by <b>30%</b> and transaction speed by <b>25%</b>.</li>
+          <li>Retry mechanisms and secure storage cut transaction failures by <b>40%</b>.</li>
+        </ul>
+        <div class="tags"><span>Flutter</span><span>Native iOS/Android</span><span>Tokenization</span></div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- GITHUB -->
-<section id="github">
-  <div class="section-wrap">
-    <div class="github-inner reveal">
-      <div class="github-left">
-        <div class="section-label" style="margin-bottom:12px;">Open source</div>
-        <div class="gh-title">See the code</div>
-        <div class="gh-handle">github.com/VanchaDeveloper</div>
-        <p class="gh-desc">All my projects, experiments, and contributions are on GitHub. Check out my Flutter packages, Node.js APIs, and payment integrations.</p>
-        <a href="https://github.com/VanchaDeveloper" target="_blank" class="gh-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          Visit GitHub profile
-        </a>
+<section class="block" id="github">
+  <div class="wrap">
+    <div class="gh-cta">
+      <div>
+        <h3>See the code</h3>
+        <p>All my projects, experiments, and open-source contributions live on GitHub — Flutter packages, Node.js APIs, and payment integrations.</p>
+        <a class="btn primary" style="display:inline-block; margin-top:18px;" href="https://github.com/VanchaDeveloper" target="_blank" rel="noopener">Visit GitHub profile</a>
       </div>
-      <div class="github-right">
-        <img
-          src="https://github-readme-stats.vercel.app/api?username=VanchaDeveloper&show_icons=true&theme=dark&bg_color=18181f&title_color=54c5f8&icon_color=a594ff&text_color=8b8aa0&border_color=1e1e28&border_radius=10&hide_border=false"
-          alt="VanchaDeveloper's GitHub stats"
-          style="width:100%; border-radius:10px; display:block;"
-          loading="lazy"
-        >
+      <div class="gh-stats">
+        <div><div class="num">4+</div><div class="lbl">Years coding</div></div>
+        <div><div class="num">4</div><div class="lbl">Apps live</div></div>
+        <div><div class="num">10+</div><div class="lbl">Integrations</div></div>
+        <div><div class="num">2</div><div class="lbl">Companies</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <div class="section-label reveal">Contact</div>
-        <h2 class="section-title reveal">Let's work<br>together</h2>
-        <p class="section-sub reveal">Open to Flutter developer roles, mobile engineering positions, or full-stack opportunities. Let's build something great.</p>
-        <div class="contact-links reveal">
-          <a href="mailto:vanchaomer06@gmail.com" class="contact-link">
-            <div class="contact-icon">✉️</div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">Email</div>
-              <div class="contact-link-value">vanchaomer06@gmail.com</div>
-            </div>
-          </a>
-          <a href="tel:+918840749525" class="contact-link">
-            <div class="contact-icon">📱</div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">Phone</div>
-              <div class="contact-link-value">+91 8840 749 525</div>
-            </div>
-          </a>
-          <a href="https://github.com/VanchaDeveloper" target="_blank" class="contact-link">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </div>
-            <div class="contact-link-text">
-              <div class="contact-link-label">GitHub</div>
-              <div class="contact-link-value">github.com/VanchaDeveloper</div>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="contact-right reveal">
-        <div class="info-block">
-          <div class="info-row">
-            <span class="info-key">Location</span>
-            <span class="info-val">Delhi, India</span>
-          </div>
-          <div class="info-row">
-            <span class="info-key">Experience</span>
-            <span class="info-val">4+ years</span>
-          </div>
-          <div class="info-row">
-            <span class="info-key">Primary stack</span>
-            <span class="info-val">Flutter · Node.js</span>
-          </div>
-          <div class="info-row">
-            <span class="info-key">Education</span>
-            <span class="info-val">B.E. Computer Science</span>
-          </div>
-          <div class="info-row">
-            <span class="info-key">Languages</span>
-            <span class="info-val">English · Hindi</span>
-          </div>
-          <div class="info-row">
-            <span class="info-key">Availability</span>
-            <span class="avail-badge">Open to work</span>
-          </div>
-        </div>
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div class="fn"><span class="kw">function</span> letsWorkTogether()</div>
+        <h2>Let's build something great.</h2>
+        <p>Open to Flutter developer roles, mobile engineering positions, and full-stack opportunities.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Vancha Omer</span>
-  <span>Built with 💙 Flutter love</span>
-  <span>Vancha.dev</span>
+    <div class="contact-links">
+      <a href="mailto:vanchaomer06@gmail.com">✉️ vanchaomer06@gmail.com</a>
+      <a href="tel:+918840749525">📱 +91 8840 749 525</a>
+      <a href="https://github.com/VanchaDeveloper" target="_blank" rel="noopener">GitHub — VanchaDeveloper</a>
+      <a href="https://linkedin.com/in/vancha-omer-4a1494152" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="meta-grid">
+      <div><div class="k">LOCATION</div><div class="v">Delhi, India</div></div>
+      <div><div class="k">EXPERIENCE</div><div class="v">4+ years</div></div>
+      <div><div class="k">PRIMARY STACK</div><div class="v">Flutter · Node.js</div></div>
+      <div><div class="k">EDUCATION</div><div class="v">B.Tech CSE</div></div>
+    </div>
+
+    <div class="footbar">
+      <span>© 2026 Vancha Omer</span>
+      <span>Built with 💙 Flutter love</span>
+      <span>vancha.dev</span>
+    </div>
+  </div>
 </footer>
 
-<script>
-  // Custom cursor (fine-pointer/mouse devices only — skip entirely on touch)
-  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-  if (hasFinePointer) {
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
-    });
-    function animRing() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-      requestAnimationFrame(animRing);
-    }
-    animRing();
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.transform += ' scale(1.5)'; });
-      el.addEventListener('mouseleave', () => { cursor.style.transform = cursor.style.transform; });
-    });
-  }
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => io.observe(el));
-
-  // Project card mouse gradient
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-    });
-  });
-</script>
 </body>
 </html>
